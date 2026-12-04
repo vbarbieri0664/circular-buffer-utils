@@ -64,3 +64,10 @@ Creates a buffer that holds at most `capacity` items. Throws `RangeError` if
 - `clear()` — removes all values.
 - `[Symbol.iterator]()` — iterates values from oldest to newest. The iterator
   is a snapshot of the buffer at the time it was created.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
